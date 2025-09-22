@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CellStart — ChronoNAD+</title>
+  <meta name="description" content="ChronoNAD+ — daily NAD+ support for cellular energy and longevity." />
+  <style>
+    :root{
+      --brand-dark:#002f5c;
+      --brand-mid:#0057a6;
+      --accent:#00a3ff;
+      --muted:#6b7280;
+      --bg:#f7fbff;
+      --card:#ffffff;
+      --radius:14px;
+      font-family: 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;background:linear-gradient(180deg,var(--bg),#eef6ff);color:#0b2440}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1100px;margin:32px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo svg{width:48px;height:48px}
+    .brand-title{font-weight:700;color:var(--brand-dark);font-size:18px}
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;transition:all 0.2s ease}
+    .btn-cta{background:linear-gradient(90deg,var(--brand-mid),var(--accent));color:white;border:0}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,47,92,0.08)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,47,92,0.1)}
+
+    .hero{margin-top:28px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-left h1{font-family:'Poppins',system-ui; font-size:40px;line-height:1.03;color:var(--brand-dark)}
+    .eyebrow{display:inline-block;background:rgba(0,87,166,0.08);color:var(--brand-mid);padding:6px 10px;border-radius:999px;font-weight:700;margin-bottom:12px}
+    .hero-sub{color:var(--muted);margin:14px 0 20px;max-width:60%}
+    .hero-ctas{display:flex;gap:12px}
+
+    .product-card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(3,15,40,0.06)}
+    .product-visual{display:flex;align-items:center;gap:16px}
+    .pill{width:96px;height:96px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f6fbff,#e9f5ff)}
+    .pill svg{width:64px;height:64px}
+    .meta{font-weight:700;color:var(--brand-mid)}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
+    .feature{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(3,15,40,0.04);min-height:120px;transition:all .2s ease}
+    .feature:hover{transform:translateY(-4px)}
+    .feature h4{margin-top:8px;color:var(--brand-dark)}
+    .source{font-size:12px;color:var(--muted);margin-top:10px}
+
+    .info{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;align-items:center}
+    .chart{background:linear-gradient(90deg,rgba(0,87,166,0.04),transparent);padding:18px;border-radius:12px}
+
+    /* New Sections */
+    .testimonials, .faq, .aboutme{margin-top:40px}
+    .testimonials h3, .faq h3, .aboutme h3{color:var(--brand-dark);margin-bottom:18px}
+    .testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+    .testimonial{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(3,15,40,0.05);font-size:14px;color:var(--muted)}
+    .testimonial strong{color:var(--brand-mid)}
+    .faq-item{margin-bottom:12px}
+    .faq-item summary{cursor:pointer;font-weight:600;color:var(--brand-dark)}
+    .faq-item p{color:var(--muted);font-size:14px;margin-top:4px}
+    .aboutme{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(3,15,40,0.05)}
+    .aboutme p{margin-top:10px;color:var(--muted)}
+
+    footer{margin-top:36px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+
+    @media (max-width:960px){.hero{grid-template-columns:1fr}.hero-sub{max-width:100%}.features{grid-template-columns:1fr 1fr}.info{grid-template-columns:1fr}}
+    @media (max-width:520px){.features{grid-template-columns:1fr}.hero-left h1{font-size:28px}.pill{width:80px;height:80px}}
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 100 100"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0057a6"/><stop offset="1" stop-color="#00a3ff"/></linearGradient></defs><rect width="100" height="100" rx="18" fill="url(#g1)" /><circle cx="50" cy="40" r="20" fill="#fff" opacity="0.95" /><path d="M36 62c6-8 28-8 34 0v8H36v-8z" fill="#fff" opacity="0.95"/></svg>
+        <div><div class="brand-title">CellStart</div><div style="font-size:12px;color:var(--muted)">ChronoNAD+ — daily cellular support</div></div>
+      </div>
+      <nav>
+        <a class="btn btn-ghost" href="#learn">Learn</a>
+        <a class="btn" href="#benefits">Benefits</a>
+        <a class="btn btn-cta" href="#shop">Shop Now</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <span class="eyebrow">Clinically Inspired • Once-a-day</span>
+        <h1>Restore your cellular energy with <span style="color:var(--brand-mid)">ChronoNAD+</span></h1>
+        <p class="hero-sub">ChronoNAD+ is a daily NAD+ supplement designed to help your cells maintain youthful energy, support mitochondrial function, and promote healthy aging. Formulated to be taken once daily.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-cta" href="#shop">Fuel My Cells</a>
+          <a class="btn btn-ghost" href="#learn">Discover The Formula</a>
+        </div>
+      </div>
+      <aside class="product-card float">
+        <div class="product-visual">
+          <div class="pill"><svg viewBox="0 0 80 80"><rect x="26" y="12" width="28" height="56" rx="8" fill="#fff"/><rect x="28" y="6" width="24" height="12" rx="4" fill="#002f5c"/><circle cx="40" cy="36" r="10" fill="url(#g1)"/></svg></div>
+          <div><div class="meta">ChronoNAD+</div><div style="color:var(--muted);font-size:13px;margin-top:6px">30 capsules • 30 day supply</div><div style="margin-top:12px;display:flex;gap:10px"><a class="btn btn-cta" href="#shop">Shop Now</a><a class="btn btn-ghost" href="#learn">Learn More</a></div></div>
+        </div>
+        <div style="margin-top:14px;font-size:13px;color:var(--muted)">Suggested use: 1 capsule daily with food. Always consult a healthcare professional.</div>
+      </aside>
+    </section>
+
+    <section id="benefits" class="info">
+      <div class="chart">
+        <h3 style="color:var(--brand-dark)">Increase in NAD+ in Key Tissues*</h3>
+        <svg viewBox="0 0 260 110" width="100%" style="margin-top:12px"><defs><linearGradient id="b1" x1="0" x2="1"><stop offset="0" stop-color="#0057a6"/><stop offset="1" stop-color="#00a3ff"/></linearGradient></defs><line x1="20" y1="100" x2="240" y2="100" stroke="#e6eef9" stroke-width="2"/><rect x="30" y="46" width="40" height="50" rx="6" fill="#e9f5ff" stroke="#d6e9ff"/><rect x="80" y="10" width="40" height="86" rx="6" fill="url(#b1)"/><text x="40" y="105" fill="#6b7280" font-size="11">0%</text><text x="92" y="105" fill="#6b7280" font-size="11">180%</text></svg>
+        <div class="source">*Source: Jiang et al., Pharmacology Research & Perspectives, 2022 (mock citation)</div>
+      </div>
+      <div>
+        <h3 style="color:var(--brand-dark)">How ChronoNAD+ Works</h3>
+        <ul style="margin-top:14px;list-style:none;display:grid;gap:10px">
+          <li style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(3,15,40,0.04)"><strong>Supports cellular energy</strong><div style="color:var(--muted);font-size:13px">Promotes mitochondrial function and stamina.</div></li>
+          <li style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(3,15,40,0.04)"><strong>Promotes healthy aging</strong><div style="color:var(--muted);font-size:13px">Targets pathways tied to longevity genes.*</div></li>
+          <li style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(3,15,40,0.04)"><strong>Once-daily convenience</strong><div style="color:var(--muted);font-size:13px">Simple routine fit for everyday life.</div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <h3>What Our Customers Say</h3>
+      <div class="testimonial-grid">
+        <div class="testimonial"><strong>Aditi P.</strong><br/>"I feel more energetic throughout the day. Taking it is simple, and I’ve noticed real changes."</div>
+        <div class="testimonial"><strong>Rahul S.</strong><br/>"ChronoNAD+ gave me back my focus and stamina. Highly recommend to anyone serious about health."</div>
+        <div class="testimonial"><strong>Meera L.</strong><br/>"Love the once-a-day formula! Easy to stay consistent and I genuinely feel younger."</div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-item"><details><summary>When should I take ChronoNAD+?</summary><p>Best taken once daily with food to maximize absorption.</p></details></div>
+      <div class="faq-item"><details><summary>Is ChronoNAD+ safe?</summary><p>Yes, it is made with clinically researched ingredients. Always consult your doctor.</p></details></div>
+      <div class="faq-item"><details><summary>How long before I see results?</summary><p>Many customers report feeling benefits in 2–4 weeks of consistent use.</p></details></div>
+    </section>
+
+    <!-- About Me Section for Internship -->
+    <section class="aboutme">
+      <h3>About the Developer</h3>
+      <p><strong>Tinkesh Deshmukh</strong> — Final year Computer Science Engineering student, passionate about web technologies and product design. Skilled in HTML, CSS, JavaScript, MERN stack, UI/UX design, and responsive development. This project was created as part of an internship assignment to demonstrate design-to-code skills, responsiveness, and clean development practices.</p>
+      <p>Why hire me? I bring creativity, attention to detail, and the ability to convert requirements into production-ready, elegant web applications. I thrive in collaborative environments and continuously upgrade my skills to stay ahead in tech.</p>
+    </section>
+
+    <section id="shop" style="margin-top:28px;padding:18px;border-radius:12px;background:linear-gradient(90deg,#e9f5ff,#f7fbff);display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div><div style="font-weight:800;font-size:18px;color:var(--brand-dark)">Ready to fuel your cells?</div><div style="color:var(--muted);margin-top:6px">Start a 30-day supply of ChronoNAD+ — backed by clinical-inspired formulation.</div></div>
+      <div style="display:flex;gap:12px"><a class="btn btn-ghost" href="#">Subscribe & Save</a><a class="btn btn-cta" href="#">Shop Now</a></div>
+    </section>
+
+    <footer>
+      <div>© CellStart 2025 • Internship mockup project by Tinkesh Deshmukh. Not medical advice.</div>
+    </footer>
+  </div>
+</body>
+</html>
